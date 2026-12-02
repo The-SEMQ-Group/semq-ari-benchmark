@@ -14,7 +14,6 @@
 #
 #   * instance-initiated-shutdown-behavior=terminate
 #   * a shutdown timer armed in user-data, before any work starts
-#   * a billing alarm, created separately by budget.sh
 #
 # Usage:
 #   ./launch.sh                 # provision and print the SSH command

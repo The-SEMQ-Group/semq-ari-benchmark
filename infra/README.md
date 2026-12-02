@@ -21,13 +21,11 @@ terminated, so the guards target that rather than the run.
 | **expected total** | **$3–5** |
 | 200 GB gp3 volume, for one day | ~$0.55 |
 
-Three independent guards, in order of how much they can be trusted:
+Two independent guards, in order of how much they can be trusted:
 
 1. **`shutdown -h +300` armed in user-data**, before any step that can hang.
 2. **`instance-initiated-shutdown-behavior=terminate`**, so that shutdown
    destroys the instance rather than leaving a stopped one with an EBS volume.
-3. **A budget alarm** from `budget.sh`. Useful, but AWS cost data lags by
-   hours, so treat it as a backstop and not as protection.
 
 Verify current pricing before launching. The figures above are approximate.
 
@@ -57,7 +55,6 @@ ARI_D_MODEL=Qwen/Qwen2.5-7B-Instruct bash ~/semq-ari-benchmark/infra/run_gpu.sh
 #    result-bucket names and is gitignored: nothing in the public tree names
 #    an AWS account or bucket. The instance installs semq from PyPI.
 cp operator.env.example operator.env && $EDITOR operator.env
-./budget.sh you@example.com 100
 
 # 1. Check what would happen without touching anything.
 ./launch.sh --dry-run
